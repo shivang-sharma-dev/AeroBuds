@@ -14,7 +14,7 @@
 [![Rust](https://img.shields.io/badge/Rust-Protocol%20Core-0A0A0C?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-2E8BFF?style=flat-square)](LICENSE)
 
-[Features](#features) • [Memory](#memory-usage) • [Supported Devices](#supported-devices) • [Install](#install--setup) • [Architecture](#architecture) • [Build & Test](#build--test)
+[Features](#features) • [Memory](#memory-usage) • [Supported Devices](#supported-devices) • [Install](#install--setup)
 
 </div>
 
@@ -92,75 +92,6 @@ Measured on macOS 27 with simulated earbuds, using the memory footprint that Act
 3. If AeroBuds says it needs Bluetooth, turn it on under Privacy & Security > Bluetooth and open the app again.
 
 </details>
-
----
-
-## Architecture
-
-One thread owns the Bluetooth link and the protocol core. The interface only sends it requests and draws the state it gets back, so slow Bluetooth never freezes the app.
-
-```mermaid
-flowchart TD
-    UI["Menu bar panel<br/>SwiftUI + AppKit"] -->|requests| Link["Link thread<br/>Link.swift"]
-    Link -->|state| Model["App state<br/>AppModel.swift"]
-    Model --> UI
-    Link <-->|bytes and commands| Core["Protocol core<br/>Rust"]
-    Link <-->|read and write| Bridge["Bluetooth bridge<br/>IOBluetooth"]
-    Bridge <--> Buds["Earbuds"]
-```
-
-```text
-AeroBuds/
-├── app/                    # The Mac app
-│   └── Sources/
-│       ├── AeroBuds/       # Link thread, app state, panel and pages (Swift)
-│       └── CBridge/        # Bluetooth bridge (Objective-C)
-├── core/                   # Protocol, model data and the rules for what the app shows (Rust)
-│   ├── src/
-│   └── tests/              # The whole core against simulated earbuds
-├── docs/                   # Screenshots
-└── scripts/                # Build, verify and install
-```
-
----
-
-## Build & Test
-
-### Prerequisites
-
-- A Mac with Apple silicon and macOS 14 or later
-- [Rust](https://rustup.rs)
-- Xcode or its Command Line Tools
-
-### Commands
-
-```bash
-# Get the code and the core's one dependency
-git clone https://github.com/shivang-sharma-dev/AeroBuds.git
-cd AeroBuds
-cargo fetch --manifest-path core/Cargo.toml
-
-# Test the core, build the app and run its self test
-./scripts/verify.sh
-
-# Install the build to /Applications and open it
-./scripts/install.sh
-
-# Try the app with simulated earbuds
-"dist/Aero Buds.app/Contents/MacOS/AeroBuds" --demo
-```
-
-`verify.sh` ends with `RESULT: OK` when everything passes. It saves its log and a screenshot of every page in `reports/`.
-
----
-
-## Testing & Bug Reports
-
-Reports from real earbuds are welcome, above all for models other than the Nord Buds 3 Pro. Please open an [issue](https://github.com/shivang-sharma-dev/AeroBuds/issues) with:
-
-- **Your setup:** the earbuds' model and your macOS version.
-- **What happened:** what you did, what you expected and what you saw.
-- **The log:** in the app, open **Settings** and click **Copy log**. It can include the names and Bluetooth addresses of your devices, so check it before you post.
 
 ---
 
