@@ -1,6 +1,6 @@
-# airbuds
+# AeroBuds
 
-Aero Buds, a macOS menu bar app for OnePlus, OPPO and realme earbuds. Built and tested for the OnePlus Nord Buds 3 Pro.
+A macOS menu bar app for OnePlus, OPPO and realme earbuds. Built and tested for the OnePlus Nord Buds 3 Pro.
 Needs macOS 14 or later on Apple silicon, Rust, and Xcode or its Command Line Tools.
 
 ## Use
