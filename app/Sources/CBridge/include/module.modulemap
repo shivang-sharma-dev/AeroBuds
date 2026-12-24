@@ -1,0 +1,5 @@
+module CBridge {
+    header "bt_macos.h"
+    header "../../../../core/include/buds_core.h"
+    export *
+}

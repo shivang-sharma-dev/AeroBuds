@@ -1,0 +1,5 @@
+core/target/
+app/.build/
+dist/
+reports/
+.DS_Store
